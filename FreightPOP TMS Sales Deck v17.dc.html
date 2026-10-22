@@ -725,6 +725,14 @@
                   <div style="position:absolute;left:16px;bottom:14px;background:rgba(5,23,41,.86);color:#3DD6B5;font-family:'DM Sans',sans-serif;font-weight:500;font-size:11px;padding:7px 13px;border-radius:8px;pointer-events:none;">FreightPOP AI · {{ feat.name }}</div>
                 </div>
               </sc-if>
+              <sc-if value="{{ showMockupChip }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;justify-content:flex-end;margin:0 0 8px;"><div onclick="{{ toggleMockup }}" title="Switch between the real-screen walkthrough and the original animated demo" style="padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#B5CDE0;font-family:'DM Sans',sans-serif;font-weight:500;font-size:12px;cursor:pointer;">{{ mockupChipLabel }}</div></div>
+              </sc-if>
+              <sc-if value="{{ showRealWalk }}" hint-placeholder-val="{{ false }}">
+                <div style="{{ liveBoxStyle }}">
+                  <iframe src="{{ realWalkSrc }}" title="{{ feat.name }} on real screens" allow="fullscreen" style="width:100%;height:{{ liveFrameH }};border:0;display:block;background:#051729;"></iframe>
+                </div>
+              </sc-if>
               <sc-if value="{{ hasDemoAnim }}" hint-placeholder-val="{{ false }}">
                 <div ref="{{ setAnimBox }}" style="{{ animBoxStyle }}">
                   <sc-if value="{{ demoRateShop }}" hint-placeholder-val="{{ false }}"><dc-import name="RateShopDemo" dc-props="{{ demoProps }}" hint-size="100%,580px"></dc-import></sc-if>
@@ -1622,7 +1630,7 @@ class Component extends DCLogic {
   _resolveGo(go) {
     const seg = String(go || "").split("/").map(x => { try { return decodeURIComponent(x).trim(); } catch (e) { return x.trim(); } }).filter(Boolean);
     if (!seg.length) return null;
-    const base = { menuOpen: false, liveOn: false, aiOn: false, demoExpanded: false, demoTheater: false };
+    const base = { menuOpen: false, liveOn: false, aiOn: false, demoExpanded: false, demoTheater: false, mockupOn: false };
     const r0 = seg[0].toLowerCase().replace(/^s:/, "");
     const view = seg[0].toLowerCase().startsWith("s:") ? null : this.GO_ALIAS[r0];
     if (!view) {
@@ -1777,7 +1785,7 @@ class Component extends DCLogic {
     const toFeat = (m) => ({ num: m.num, t1: m.t1 || "", t2: m.t2 || "", name: m.name, tag: m.tag, cardTag: m.cardTag || "",
       problem: { heading: (m.problem || {}).heading || "", body: (m.problem || {}).body || "" },
       benefit: { heading: (m.benefit || {}).heading || "", bullets: ((m.benefit || {}).bullets || []).filter(Boolean) },
-      demo: { caption: (m.demo || {}).caption || "", progress: (m.demo || {}).progress || "40%", anim: (m.demo || {}).anim || undefined, ai: (m.demo || {}).ai || undefined, liveUrl: (m.demo || {}).liveUrl || undefined },
+      demo: { caption: (m.demo || {}).caption || "", progress: (m.demo || {}).progress || "40%", anim: (m.demo || {}).anim || undefined, ai: (m.demo || {}).ai || undefined, liveUrl: (m.demo || {}).liveUrl || undefined, walkthrough: (m.demo || {}).walkthrough || undefined },
       roi: { stat: (m.roi || {}).stat || "", statLabel: (m.roi || {}).statLabel || "", proof: (m.roi || {}).proof || "", ev: { grade: ((m.roi || {}).ev || {}).grade || "Modeled", src: ((m.roi || {}).ev || {}).src || "", quote: ((m.roi || {}).ev || {}).quote || undefined, who: ((m.roi || {}).ev || {}).who || undefined } } });
     if (d.systems) {
       const sys = d.systems;
@@ -3053,9 +3061,12 @@ class Component extends DCLogic {
     if (v === "feature") return this.goHub();
     return this.goMainMenu();
   };
-  openFeature = (i, step, sysKey) => { const k = sysKey || this.state.sysKey; this._nav(k, { view: "feature", fi: i, step: step || 0, sysKey: k, menuOpen: false, liveOn: false, aiOn: false, demoExpanded: false, demoTheater: false }); };
+  openFeature = (i, step, sysKey) => { const k = sysKey || this.state.sysKey; this._nav(k, { view: "feature", fi: i, step: step || 0, sysKey: k, menuOpen: false, liveOn: false, aiOn: false, demoExpanded: false, demoTheater: false, mockupOn: false }); };
   toggleMenu = () => this.setState((s) => ({ menuOpen: !s.menuOpen }));
-  setStep = (i) => { this._userNav = true; this.setState({ step: i, liveOn: false, aiOn: false, demoExpanded: false, demoTheater: false }); };
+  setStep = (i) => { this._userNav = true; this.setState({ step: i, liveOn: false, aiOn: false, demoExpanded: false, demoTheater: false, mockupOn: false }); };
+  // A module can play a real-screen walkthrough (Sales OS deck studio) in its Walkthrough tab: demo.walkthrough = the
+  // player URL (or { url }). The animated demo (demo.anim) stays available behind the "Animated version" chip.
+  _realWalk = (feat) => { const w = feat && feat.demo && feat.demo.walkthrough; const u = typeof w === "string" ? w : (w && w.url) || ""; return /^https:\/\//.test(u) ? u : ""; };
   _setDemoBox = (el) => {
     this._demoBox = el;
     if (el && !this._fsBound) {
@@ -3430,7 +3441,12 @@ class Component extends DCLogic {
       crumb0, crumb0Click, crumb1, crumb1Click, hasCrumb1, crumbLeaf, hasLeaf,
       featBg: (fi % 2 === 0) ? "#051729" : "#0A2540",
       feat,
-      hasDemoAnim: !!(feat.demo && feat.demo.anim) && !this.state.liveOn && !aiShown, noDemoAnim: !(feat.demo && feat.demo.anim) && !this.state.liveOn && !aiShown,
+      hasDemoAnim: !!(feat.demo && feat.demo.anim) && !this.state.liveOn && !aiShown && !(this._realWalk(feat) && !this.state.mockupOn), noDemoAnim: !(feat.demo && feat.demo.anim) && !this._realWalk(feat) && !this.state.liveOn && !aiShown,
+      showRealWalk: !!this._realWalk(feat) && !this.state.liveOn && !aiShown && !this.state.mockupOn,
+      realWalkSrc: this._realWalk(feat) ? this._realWalk(feat) + (this._realWalk(feat).includes("?") ? "&" : "?") + "theme=deck" : "",
+      showMockupChip: !!this._realWalk(feat) && !!(feat.demo && feat.demo.anim) && !this.state.liveOn && !aiShown,
+      mockupChipLabel: this.state.mockupOn ? "▶ Real screens" : "◐ Animated version",
+      toggleMockup: () => this.setState({ mockupOn: !this.state.mockupOn }),
       hasAiDemo: !!aiKey, showAiDemo: aiShown && !AI_CLIPS[aiKey], showAiClip: aiShown && !!AI_CLIPS[aiKey], aiClipUrl: AI_CLIPS[aiKey] || "",
       aiAccessorial: aiShown && aiKey === "accessorial", aiAudit: aiShown && aiKey === "audit",
       aiConsol: aiShown && aiKey === "consol", aiCopilot: aiShown && aiKey === "copilot",
