@@ -1664,11 +1664,14 @@ class Component extends DCLogic {
     if (link.lock && patch) { const t = this._tabOf(patch); if (t) gate = new Set([t]); }
     this.gate = gate;
     this._reapplyControls();
-    if (patch) { this._navigated = true; this.setState(patch); }
-    else if (fromUrl && gate && !this._allowed(this._tabOf(this.state))) { const first = this._firstAllowedPatch(); if (first) this.setState(first); }
+    if (patch && this._allowed(this._tabOf(patch))) { this._navigated = true; this.setState(patch); }
+    else if (patch || (fromUrl && !this._allowed(this._tabOf(this.state)))) { const first = this._firstAllowedPatch(); if (first) { this._navigated = true; this.setState(first); } }
   }
   _reapplyControls() { const c = Object.assign({}, this._lockControls || {}, (this.link && this.link.controls) || {}); for (const k in c) this.cfg.controls[k] = c[k]; }
-  _allowed = (tab) => !this.gate || tab === null || tab === undefined || this.gate.has(tab);
+  // A tab the config turned off (nav[].enabled === false, e.g. a deck version hiding WMS) is gated exactly like ?hide=:
+  // no top-bar tab, no Jump-to row, no hotspot, no key, and a ?go= deep link to it opens the first allowed screen instead.
+  _navOff = (tab) => { const n = (this.cfg.nav || []).find(x => x.key === tab); return !!n && n.enabled === false; };
+  _allowed = (tab) => tab === null || tab === undefined || (!this._navOff(tab) && (!this.gate || this.gate.has(tab)));
   _firstAllowedPatch() {
     const order = ["intro", "explore", "mainmenu"].concat(this.cfg.nav.filter(n => n.enabled !== false).map(n => n.key));
     for (const k of order) if (k !== "roi" && this._allowed(k)) { const p = this._resolveGo(k); if (p) return p; }
@@ -1817,9 +1820,10 @@ class Component extends DCLogic {
       const p = this._resolveGo(this.link.go);
       const moved = p && (p.view !== this.state.view || p.sysKey !== this.state.sysKey || (p.fi !== undefined && p.fi !== this.state.fi) || (p.wfi !== undefined && p.wfi !== this.state.wfi) || (p.sid !== undefined && p.sid !== this.state.sid));
       if (moved && this.link.lock) this._applyLink(this.link, false); // the gate is derived from the target — recompute it too (e.g. a slide deck that only exists in this version)
-      else if (moved) { const { step, aiOn, liveOn, ...pos } = p; this.setState(pos); }
+      else if (moved && this._allowed(this._tabOf(p))) { const { step, aiOn, liveOn, ...pos } = p; this.setState(pos); }
     }
-    else if (this.gate && !this._allowed(this._tabOf(this.state))) { const first = this._firstAllowedPatch(); if (first) this.setState(first); }
+    // re-check against the loaded config: a linked or current screen whose tab this version turned off is not shown
+    if (!this._allowed(this._tabOf(this.state))) { const first = this._firstAllowedPatch(); if (first) this.setState(first); }
   }
   HS_KEY = "fpWtHotspots_v7";
   HS_DEFAULT = [
