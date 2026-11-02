@@ -155,7 +155,7 @@ a { color:#3DD6B5; } a:hover { color:#8FE8D4; }
           </sc-for>
         </div>
       </div>
-      <div style="position:absolute;left:600px;top:478px;width:216px;height:40px;background:#4088CF;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11.5px;font-weight:500;letter-spacing:.05em;">USE SELECTED ADDRESS</div>
+      <div style="position:absolute;left:24px;top:478px;display:flex;gap:10px;"><span style="width:92px;height:40px;background:#4088CF;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11.5px;font-weight:500;letter-spacing:.05em;">UPDATE</span><span style="width:92px;height:40px;border:1px solid #C6D0DC;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#5E7186;font-size:11.5px;font-weight:500;letter-spacing:.05em;">CANCEL</span></div>
     </div>
   </sc-if>
 
@@ -179,7 +179,7 @@ a { color:#3DD6B5; } a:hover { color:#8FE8D4; }
           <sc-for list="{{ rateRows }}" as="r" hint-placeholder-count="4">
             <div style="{{ r.rowStyle }}">
               <span style="position:absolute;left:16px;top:15px;font-size:12.5px;color:#24354A;">Fedex Air</span>
-              <span style="position:absolute;left:300px;top:15px;font-size:12.5px;color:#24354A;">{{ r.svc }}<sc-if value="{{ r.best }}" hint-placeholder-val="{{ false }}"><span style="background:#DCF5EE;color:#0F8A6D;font-size:9.5px;font-weight:500;letter-spacing:.06em;padding:2.5px 7px;border-radius:9px;margin-left:10px;vertical-align:1px;">LOWEST RATE</span></sc-if></span>
+              <span style="position:absolute;left:300px;top:15px;font-size:12.5px;color:#24354A;">{{ r.svc }}</span>
               <span style="position:absolute;left:560px;top:15px;font-size:12.5px;color:#24354A;">{{ r.days }}</span>
               <span style="position:absolute;left:700px;top:15px;font-size:12.5px;color:#24354A;">{{ r.disc }}</span>
               <span style="position:absolute;left:880px;top:15px;font-size:12.5px;color:#24354A;">{{ r.disc }}</span>

@@ -31,11 +31,11 @@ a { color:#3DD6B5; } a:hover { color:#8FE8D4; }
 
   <div style="position:absolute;top:52px;left:0;right:0;height:64px;background:#fff;border-bottom:1px solid #E1E7EF;padding:7px 36px 0;z-index:4;">
     <div style="font-size:20px;font-weight:500;color:#14263C;">Track</div>
-    <div style="display:flex;gap:26px;margin-top:5px;font-size:11px;font-weight:500;letter-spacing:.05em;color:#5E7186;"><span style="color:#4088CF;border-bottom:2.5px solid #4088CF;padding-bottom:6px;">ALL ACTIVE</span><span>EXCEPTIONS ({{ excCount }})</span><span>DELIVERED TODAY</span><span>NOTIFICATION SETTINGS</span></div>
+    <div style="display:flex;gap:26px;margin-top:5px;font-size:11px;font-weight:500;letter-spacing:.05em;color:#5E7186;"><span style="color:#4088CF;border-bottom:2.5px solid #4088CF;padding-bottom:6px;">IN TRANSIT</span><span>CONTAINER OCEAN</span><span>CONTAINER SHIPPING</span><span>FLEET</span><span>TRACK A SHIPMENT</span></div>
   </div>
 
   <div style="position:absolute;left:30px;top:132px;width:1380px;height:340px;background:#fff;border-radius:6px;box-shadow:0 1px 3px rgba(16,42,67,.10);">
-    <div style="height:40px;background:#F3F6FA;border-bottom:1px solid #E1E7EF;border-radius:6px 6px 0 0;display:flex;align-items:center;justify-content:space-between;padding:0 16px;"><span style="font-size:14px;font-weight:500;color:#24354A;">Active Shipments — every carrier, one screen</span><span style="font-size:11px;color:#8A97A8;">Milestones from API, EDI 214 and ELD geolocation</span></div>
+    <div style="height:40px;background:#F3F6FA;border-bottom:1px solid #E1E7EF;border-radius:6px 6px 0 0;display:flex;align-items:center;justify-content:space-between;padding:0 16px;"><span style="font-size:14px;font-weight:500;color:#24354A;">Active Shipments — every carrier, one screen</span></div>
     <div style="position:absolute;left:0;right:0;top:40px;height:32px;background:#F3F6FA;border-bottom:1px solid #E1E7EF;font-size:11.5px;font-weight:500;color:#4A5B70;">
       <span style="position:absolute;left:16px;top:8px;">Shipment</span><span style="position:absolute;left:150px;top:8px;">Customer</span><span style="position:absolute;left:390px;top:8px;">Carrier</span><span style="position:absolute;left:590px;top:8px;">Lane</span><span style="position:absolute;left:840px;top:8px;">Last Milestone</span><span style="position:absolute;left:1060px;top:8px;">ETA</span><span style="position:absolute;left:1200px;top:8px;">Status</span>
     </div>
@@ -56,7 +56,7 @@ a { color:#3DD6B5; } a:hover { color:#8FE8D4; }
 
   <!-- NOTIFICATIONS -->
   <div style="position:absolute;left:30px;top:490px;width:660px;height:242px;background:#fff;border-radius:6px;box-shadow:0 1px 3px rgba(16,42,67,.10);">
-    <div style="height:36px;background:#F3F6FA;border-bottom:1px solid #E1E7EF;border-radius:6px 6px 0 0;display:flex;align-items:center;justify-content:space-between;padding:0 16px;"><span style="font-size:14px;font-weight:500;color:#24354A;">Notifications Fired — S-4472118</span><span style="font-size:11px;color:#8A97A8;">No one had to send these</span></div>
+    <div style="height:36px;background:#F3F6FA;border-bottom:1px solid #E1E7EF;border-radius:6px 6px 0 0;display:flex;align-items:center;justify-content:space-between;padding:0 16px;"><span style="font-size:14px;font-weight:500;color:#24354A;">Notifications Fired — S-4472118</span></div>
     <div style="position:absolute;left:0;right:0;top:44px;">
       <sc-for list="{{ notes }}" as="n" hint-placeholder-count="4">
         <div style="{{ n.rowStyle }}">

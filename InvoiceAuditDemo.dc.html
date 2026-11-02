@@ -30,7 +30,7 @@ a { color:#3DD6B5; } a:hover { color:#8FE8D4; }
 
   <div style="position:absolute;top:52px;left:0;right:0;height:64px;background:#fff;border-bottom:1px solid #E1E7EF;padding:7px 36px 0;z-index:4;">
     <div style="font-size:20px;font-weight:500;color:#14263C;">Freight Invoice Audit</div>
-    <div style="display:flex;gap:26px;margin-top:5px;font-size:11px;font-weight:500;letter-spacing:.05em;color:#5E7186;"><span style="color:#4088CF;border-bottom:2.5px solid #4088CF;padding-bottom:6px;">TO REVIEW ({{ reviewCount }})</span><span>APPROVED</span><span>DISPUTED ({{ dispCount }})</span><span>PAID</span></div>
+    <div style="display:flex;gap:26px;margin-top:5px;font-size:11px;font-weight:500;letter-spacing:.05em;color:#5E7186;"><span style="color:#4088CF;border-bottom:2.5px solid #4088CF;padding-bottom:6px;">INVOICE MATCHES</span></div>
   </div>
 
   <div style="position:absolute;left:30px;top:132px;width:1380px;height:96px;background:#fff;border-radius:6px;box-shadow:0 1px 3px rgba(16,42,67,.10);display:flex;align-items:center;gap:0;padding:0 8px;">
@@ -40,7 +40,7 @@ a { color:#3DD6B5; } a:hover { color:#8FE8D4; }
   </div>
 
   <div style="position:absolute;left:30px;top:246px;width:1380px;height:486px;background:#fff;border-radius:6px;box-shadow:0 1px 3px rgba(16,42,67,.10);">
-    <div style="height:40px;background:#F3F6FA;border-bottom:1px solid #E1E7EF;border-radius:6px 6px 0 0;display:flex;align-items:center;justify-content:space-between;padding:0 16px;"><span style="font-size:14px;font-weight:500;color:#24354A;">Carrier Invoices — matched against the rate you approved</span><span style="font-size:11px;color:#8A97A8;">Auto-approve under $5 variance</span></div>
+    <div style="height:40px;background:#F3F6FA;border-bottom:1px solid #E1E7EF;border-radius:6px 6px 0 0;display:flex;align-items:center;justify-content:space-between;padding:0 16px;"><span style="font-size:14px;font-weight:500;color:#24354A;">Carrier Invoices — matched against the rate you approved</span></div>
     <div style="position:absolute;left:0;right:0;top:40px;height:32px;background:#F3F6FA;border-bottom:1px solid #E1E7EF;font-size:11.5px;font-weight:500;color:#4A5B70;">
       <span style="position:absolute;left:16px;top:8px;">Invoice</span><span style="position:absolute;left:150px;top:8px;">Carrier</span><span style="position:absolute;left:340px;top:8px;">Shipment</span><span style="position:absolute;left:490px;top:8px;">PRO</span><span style="position:absolute;left:660px;top:8px;">Quoted</span><span style="position:absolute;left:800px;top:8px;">Invoiced</span><span style="position:absolute;left:940px;top:8px;">Variance</span><span style="position:absolute;left:1090px;top:8px;">Reason</span><span style="position:absolute;left:1290px;top:8px;">Status</span>
     </div>
@@ -87,7 +87,7 @@ a { color:#3DD6B5; } a:hover { color:#8FE8D4; }
         <div style="border:1px solid #E1E7EF;border-radius:6px;padding:10px 14px;"><span style="font-size:10.5px;font-weight:500;letter-spacing:.05em;color:#5E7186;">SUPPORTING DOCS</span><div style="font-size:12px;color:#4088CF;margin-top:4px;">BOL v2 · POD photo · rate confirmation Q45911284</div></div>
         <div style="border:1px solid #E1E7EF;border-radius:6px;padding:10px 14px;"><span style="font-size:10.5px;font-weight:500;letter-spacing:.05em;color:#5E7186;">CONTRACT</span><div style="font-size:12px;color:#24354A;margin-top:4px;">ODFL 2026 tariff · class 70 · FAK</div></div>
       </div>
-      <div style="position:absolute;left:24px;bottom:16px;font-size:12px;color:#5E7186;">Every invoice is checked, not sampled.</div>
+      
       <div style="position:absolute;right:170px;bottom:14px;width:130px;height:42px;border:1px solid #C6D0DC;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#5E7186;font-size:11px;font-weight:500;letter-spacing:.05em;">APPROVE AS BILLED</div>
       <div style="position:absolute;right:24px;bottom:14px;width:132px;height:42px;background:{{ dispBg }};border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:500;letter-spacing:.05em;transition:background .2s;">QUEUE DISPUTE</div>
     </div>
