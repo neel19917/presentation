@@ -3414,7 +3414,7 @@ class Component extends DCLogic {
       slDots: sPages.map((_, i) => ({ style: i === sp ? slDotOn : slDotOff, onClick: () => { this._userNav = true; this.setState({ sp: i }); } })),
       slidePrev: this.slidePrev, slideNext: this.slideNext, slPrevStyle: sp > 0 ? "opacity:1;cursor:pointer;" : "opacity:.3;cursor:default;", slNextStyle: sp < sPages.length - 1 ? "opacity:1;cursor:pointer;" : "opacity:.3;cursor:default;",
       setRoot: this.setRoot, setHeroWrap: this.setHeroWrap, setHeroFrame: this.setHeroFrame, setHotWrap: this.setHotWrap,
-      introStyle, startUrl, showMarquee, mainMenuUrl: CS.mainMenuUrl || "https://idyllic-elf-b22a7e.netlify.app/",
+      introStyle, startUrl, showMarquee, mainMenuUrl: (!CS.mainMenuUrl || /idyllic-elf-b22a7e\.netlify\.app/.test(CS.mainMenuUrl)) ? "https://freightpopsales.com/deck/main-menu/index.html" : CS.mainMenuUrl,
       ...(() => {
         const wt = this.state.wt || { step: -2, first: -2, last: 24, playing: true };
         const last = Math.min(wt.last, this._wtCutAt() - 1); // the strip counts only the steps that play before the hand-off
