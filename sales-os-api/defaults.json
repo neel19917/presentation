@@ -2145,12 +2145,10 @@
         "name": "Acumatica",
         "category": "erp",
         "editions": [
-          "Native plug-in · rate shop and auto-select inside the Acumatica Shipment screen",
           "Plug N Play · bilateral sync through the FreightPOP External API",
-          "Custom · External API for non-standard environments",
-          "Native auto-select best rate · targeted for Acumatica 2025 R2 · roadmap"
+          "Custom · External API for non-standard environments"
         ],
-        "depth": "native",
+        "depth": "bilateral",
         "tags": [
           "ERP",
           "Cloud",
@@ -2189,18 +2187,16 @@
             "Purchase Orders (import only)",
             "AP Bills",
             "Packages / BOXID",
-            "Ship Via codes (native plug-in)",
+            "Ship Via codes (mapped to carrier)",
             "InventoryAdjustment, PurchaseReceipt (in flight)"
           ],
           "triggers": [
-            "Native plug-in: rate shop and auto-select inside the Shipment screen",
             "Plug N Play: FreightPOP External API pulls SOs / Shipments and pushes tracking + cost back",
             "Batch import every 10–15 minutes plus live pull by order number",
-            "Export fires immediately when the order/shipment ships in FreightPOP",
-            "Native: user clicks Shop For Rates / Quick Process in Acumatica"
+            "Export fires immediately when the order/shipment ships in FreightPOP"
           ],
           "frequency": "Real-time or scheduled batch",
-          "auth": "Acumatica username/password supplied by customer (cookie auth via /entity/auth/login); dedicated API user recommended; native plug-in uses the customer's FreightPOP external API credentials and a customization package emailed by api@freightpop.com",
+          "auth": "Acumatica username/password supplied by customer (cookie auth via /entity/auth/login); dedicated API user recommended",
           "api": [
             "POST /entity/auth/login — session cookie (NOMAI-249)",
             "Entity endpoint Default/22.200.001 Shipment — create/update/confirm shipment (Acumatica REST API Integration sample)",
@@ -2208,7 +2204,7 @@
             "POST /entity/{Endpoint}/{Version}/PurchaseReceipt — RTV, planned (NOMAI-249)",
             "Bill API — AP export (Acumatica REST API Integration)"
           ],
-          "mapping": "Native auto-select best rate is targeted for Acumatica 2025 R2. Across 60 analysed accounts: native plug-in 11, Plug N Play 11, External API 5, undecided 9 (FPPricer ACUMATICA_INTEGRATION_ANALYSIS). Standard Plug N Play field map documented (Acumatica Plug N Play Field Mapping). Customer customizations seen: custom fields for ocean ETA/booking (Tobacco Rag BBL-5696), returns handling when Operation = Receipt (Shaw Ross BBL-5342), billing address pulled from Acumatica for carrier validation (General Data TT-8460), markup rate vs list rate written to Freight Price (BF-12031/BF-12075).",
+          "mapping": "Standard Plug N Play field map documented (Acumatica Plug N Play Field Mapping). Customer customizations seen: custom fields for ocean ETA/booking (Tobacco Rag BBL-5696), returns handling when Operation = Receipt (Shaw Ross BBL-5342), billing address pulled from Acumatica for carrier validation (General Data TT-8460), markup rate vs list rate written to Freight Price (BF-12031/BF-12075).",
           "limits": [
             "Non-standard environments go External API / custom",
             "Pre-defined package names in FreightPOP must match the Acumatica BOXID exactly (case sensitive) or export errors; default XLARGE is sent when none mapped",
@@ -2217,8 +2213,7 @@
             "No write-back to purchase orders",
             "Only Open SOs and Open/unconfirmed shipments import; ship-from requires the Acumatica Warehouse ID in the FreightPOP address book company id",
             "Acumatica package max-weight validation can reject exports",
-            "Customer IP/InstallationID changes require whitelist updates (FD 66328); trial sites allow two concurrent API users",
-            "Native plug-in needs a new customization package per Acumatica release (24R2, 25R2, 26R1 requests seen)"
+            "Customer IP/InstallationID changes require whitelist updates (FD 66328); trial sites allow two concurrent API users"
           ]
         },
         "useCases": [
@@ -2264,16 +2259,6 @@
             "note": "Source: Confluence: Acumatica REST API Integration (AP Transaction), Confluence: Acumatica Plug n Play (CS export mappings), Confluence: Tobacco Rag Processors - 20285, Confluence: Riva Floors - 19856 - CHURNED"
           },
           {
-            "title": "Native plug-in: rate shop and ship inside Acumatica",
-            "in": [
-              "Shop For Rates on the Sales Order / Shipment screen sends packages, dims, weight, freight class and accessorials to FreightPOP via the external API; FreightPOP carriers/services appear as Acumatica Ship Via codes"
-            ],
-            "out": [
-              "Selected rate populates Ship Via; Quick Process creates and confirms the shipment with freight cost, tracking/PRO per package, parcel or pallet labels and BOL attached to the shipment"
-            ],
-            "note": "Source: Confluence: Acumatica Demo Site, Confluence: Acumatica - Inside Acumatica (current version 2025 R1), Confluence: Acumatica ERP Customization, Confluence: Acumatica Shipment Screen Customization – Technical Documentation, FD 70485, FD 65705"
-          },
-          {
             "title": "SPS Commerce ASN export for Acumatica orders",
             "in": [
               "Acumatica sales orders packed in FreightPOP (FP Delivery / scan-to-verify flows)"
@@ -2299,13 +2284,13 @@
             "name": "General Data (20291)",
             "status": "live",
             "approved": false,
-            "note": "Four fulfillment locations; replacing Starship; parcel via Acumatica native, LTL/FTL via FreightPOP; markup-rule write-back issue fixed Sep 2026 · BF-12075, BF-12031, TT-8460, TT-7870, NOMAI-152, FD 71629, FD 66328, Confluence: General Data Workflow & Expectations"
+            "note": "Four fulfillment locations; replacing Starship; parcel shipped in Acumatica, LTL/FTL via FreightPOP; markup-rule write-back issue fixed Sep 2026 · BF-12075, BF-12031, TT-8460, TT-7870, NOMAI-152, FD 71629, FD 66328, Confluence: General Data Workflow & Expectations"
           },
           {
             "name": "Blackburn Manufacturing (20074)",
             "status": "live",
             "approved": false,
-            "note": "Plug N Play API plus native plug-in; CBIZ is the Acumatica VAR; recurring tracking write-back / confirm issues 2025–26 · FD 62302, FD 61169, FD 57629, FD 48655, FD 46787, Confluence: Blackburn Manufacturing - 20074"
+            "note": "Plug N Play API; CBIZ is the Acumatica VAR; recurring tracking write-back / confirm issues 2025–26 · FD 62302, FD 61169, FD 57629, FD 48655, FD 46787, Confluence: Blackburn Manufacturing - 20074"
           },
           {
             "name": "D.P. Wagner (20331)",
@@ -2347,7 +2332,7 @@
             "name": "Whitehall Products",
             "status": "live",
             "approved": false,
-            "note": "VAR requested 26R1 upgrade package (native plug-in); WWEX carriers · FD 70485, Confluence: Whitehall Products - Workflow and Site Expectations Meeting"
+            "note": "VAR requested 26R1 upgrade package; WWEX carriers · FD 70485, Confluence: Whitehall Products - Workflow and Site Expectations Meeting"
           },
           {
             "name": "Baird Brothers Sawmill",
@@ -2359,7 +2344,7 @@
             "name": "Anchor Distributors (20405)",
             "status": "implementing",
             "approved": false,
-            "note": "Native API access requested May 2026, Acumatica 2026 R1 · FD 65705"
+            "note": "API access requested May 2026, Acumatica 2026 R1 · FD 65705"
           },
           {
             "name": "Korpack (20048)",
@@ -2377,7 +2362,7 @@
             "name": "Jack T Carter (19752)",
             "status": "unknown",
             "approved": false,
-            "note": "Sandbox connected 2023; native package to Pilot tenant · Confluence: Jack T Carter - 19752, Confluence: Onboarding Integration Questions - Archive"
+            "note": "Sandbox connected 2023; package to Pilot tenant · Confluence: Jack T Carter - 19752, Confluence: Onboarding Integration Questions - Archive"
           },
           {
             "name": "Riva Floors (19856)",
@@ -2428,13 +2413,6 @@
             "status": "PO Validation",
             "url": "https://freightpop.atlassian.net/browse/NOMAI-114",
             "why": "in flight"
-          },
-          {
-            "key": "BBL-5945",
-            "summary": "Native plug-in dual rate shop + auto-select best rate, target Acumatica 2025 R2 (status from Confluence dev plan, not in Jira export)",
-            "status": "in progress",
-            "url": "https://freightpop.atlassian.net/browse/BBL-5945",
-            "why": "in flight / roadmap"
           }
         ],
         "ticketsAsOf": "2026-10-07"
